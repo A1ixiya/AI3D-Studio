@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/qa-report-v1.schema.json",
+  "title": "AI3D QAReport v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_id": {
+      "type": "string"
+    },
+    "module_id": {
+      "type": "string"
+    },
+    "artifact_version": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "object"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "passed",
+        "checks",
+        "summary"
+      ],
+      "additionalProperties": true
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "WAITING_REVIEW",
+            "PASS",
+            "PASS_WITH_NOTES",
+            "FAIL"
+          ]
+        },
+        "rubric": {
+          "type": "string"
+        },
+        "evidence_artifacts": {
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "rubric",
+        "evidence_artifacts",
+        "summary"
+      ],
+      "additionalProperties": true
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "defect_id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "note"
+            ]
+          },
+          "responsible_skill": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "defect_id",
+          "severity",
+          "responsible_skill",
+          "area",
+          "description",
+          "evidence"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "overall_gate": {
+      "enum": [
+        "REPAIR_REQUIRED",
+        "WAITING_VISUAL_REVIEW",
+        "PASS_ELIGIBLE_FOR_FREEZE",
+        "NEEDS_REVIEW",
+        "REJECTED"
+      ]
+    },
+    "created_utc": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_id",
+    "module_id",
+    "artifact_version",
+    "job_id",
+    "technical",
+    "visual",
+    "defects",
+    "overall_gate",
+    "created_utc"
+  ],
+  "additionalProperties": true
+}

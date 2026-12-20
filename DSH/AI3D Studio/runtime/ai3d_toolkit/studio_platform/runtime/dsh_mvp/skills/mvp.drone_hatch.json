@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_hatch","name":"Terran Drone Bronze Hatch & Radial Clamps","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","front_hatch"],
+  "capabilities":["drone.hatch.recessed_bronze_door","drone.hatch.concentric_torus_rings","drone.hatch.central_lock_hub_iris","drone.hatch.four_radial_clamps"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_bronze_concentric_hatch_four_clamps_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + hatch evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_hatch.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Static hatch/clamps: no opening or articulation rig","Ring counts/clamp fasteners are inferred stylized detail","Central lock/iris design is inferred from visible silhouette, internal mechanism unknown"],
+  "visual_status":"NOT_REVIEWED"
+}

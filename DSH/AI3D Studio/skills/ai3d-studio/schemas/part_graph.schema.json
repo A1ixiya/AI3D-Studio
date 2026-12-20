@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai3d.part_graph.v1",
+  "title": "AI3D PartGraph and route plan",
+  "type": "object",
+  "required": ["schema", "project_id", "coordinate_contract", "parts", "build_order", "uncertainties"],
+  "properties": {
+    "schema": {"const": "ai3d.part_graph.v1"},
+    "project_id": {"type": "string"},
+    "coordinate_contract": {"type": "object", "required": ["units", "up_axis", "origin", "notes"], "properties": {"units": {"type": "string"}, "up_axis": {"type": "string"}, "origin": {"type": "string"}, "notes": {"type": "string"}}},
+    "parts": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "appearance", "skill_family", "acceptance"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$"},
+          "name": {"type": "string"},
+          "role": {"type": "string"},
+          "kind": {"enum": ["assembly", "solid", "panel", "cable", "detail_group"]},
+          "parent": {"type": ["string", "null"]},
+          "appearance": {"type": "string"},
+          "evidence": {"enum": ["observed", "inferred", "mixed"]},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "skill_family": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "parameters": {"type": "object"},
+          "relations": {"type": "array", "items": {"type": "object", "properties": {"type": {"type": "string"}, "target": {"type": "string"}, "notes": {"type": "string"}}}},
+          "instances": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}, "transform": {"type": "array", "items": {"type": "number"}, "minItems": 3}, "overrides": {"type": "object"}}}},
+          "acceptance": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "route": {"type": "object", "properties": {"model_role": {"enum": ["architect", "builder", "reviewer", "auditor"]}, "required_capabilities": {"type": "array", "items": {"type": "string"}}, "fallback_chain": {"type": "array", "items": {"type": "string"}}, "reason": {"type": "string"}}}
+        }
+      }
+    },
+    "build_order": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "uncertainties": {"type": "array", "items": {"type": "object", "properties": {"part_id": {"type": "string"}, "statement": {"type": "string"}, "handling": {"type": "string"}}}}
+  }
+}

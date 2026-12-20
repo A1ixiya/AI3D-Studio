@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.rotor_hub_spinner",
+  "name": "MVP Rotor Hub and Spinner",
+  "version": "0.2.0",
+  "category": "modeling",
+  "domain": ["hard_surface", "rotor", "aero_engine"],
+  "capabilities": ["rotor.hub.forged_lathe", "rotor.spinner.ogive", "rotor.root_seat_ring.inferred"],
+  "input_schema": "ai3d.modular.skill/1.0 + inputs.params{recipe:forged_hub_ogive_v1,material_preset}",
+  "output_schema": "ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend",
+  "dependencies": ["ai3d_blender==0.2.0 read-only worker backend", "Blender bpy/mathutils"],
+  "worker_entry": "workers/worker_rotor_hub_spinner.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["v0.2 tunes dark forged hub and satin spinner separation; hub/spinner/root-seat geometry only, no shaft or bearing internals", "Nominal 30 root seats inferred, hidden interface not measured", "Procedural materials approximate appearance; not photo-level"],
+  "visual_status": "NOT_REVIEWED"
+}

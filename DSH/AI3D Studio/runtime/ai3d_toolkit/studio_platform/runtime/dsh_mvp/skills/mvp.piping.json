@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.piping",
+  "name": "MVP External Feed/Return/Manifold Piping",
+  "version": "0.2.0",
+  "category": "modeling",
+  "domain": ["hard_surface", "piping", "external_harness", "aero_engine"],
+  "capabilities": ["piping.tube_mesh.sampled_route", "piping.external_harness.dense_layers", "piping.spin_on_filters", "piping.auxiliary_pressure_vessel", "piping.clearance_repair.parametric"],
+  "input_schema": "ai3d.modular.skill/1.0 + inputs.params{recipe:external_harness_tubes_v1,route_profile:compact_nominal|repaired_clearance,clearance_offset_m:0..0.5,clearance_min_m:number}",
+  "output_schema": "ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + route qa_evidence",
+  "dependencies": ["ai3d_blender==0.2.0 read-only worker backend", "ai3d_dsh_mvp.geometry_rules"],
+  "worker_entry": "workers/worker_piping.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["v0.2 adds rubber/silicone/braided/copper harness layers, two vertical spin-on filters and one auxiliary vessel; real port mapping, fluids and pressure function remain unconfirmed", "Initial compact primary feed may fail housing clearance and require defect-routed version 1.0.1", "Clearance rule covers only clearance_monitored surface-external lines against a simplified envelope, not all surface-routed hoses/fixtures and not full triangle collision", "Tubes are fixed meshes; no flexible hose, weave, fluid or pressure simulation"],
+  "visual_status": "NOT_REVIEWED"
+}

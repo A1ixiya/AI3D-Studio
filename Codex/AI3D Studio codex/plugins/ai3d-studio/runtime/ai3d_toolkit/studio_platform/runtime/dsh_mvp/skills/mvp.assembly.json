@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.assembly",
+  "name": "MVP Engine Assembly",
+  "version": "0.2.0",
+  "category": "assembly",
+  "domain": ["assembly", "rotor", "aero_engine"],
+  "capabilities": ["assembly.consume_accepted_modules", "assembly.blade_master_instancing", "assembly.rotor_control_hierarchy", "assembly.studio_review_render"],
+  "input_schema": "ai3d.dsh_mvp.assembly_request.v1 accepted module manifests/blends + project_id",
+  "output_schema": "AI3D_DSH_MVP_ASSEMBLY.blend + preview.png + ai3d.dsh_mvp.assembly.v1 manifest",
+  "dependencies": ["ai3d_blender==0.2.0 render/geometry helpers", "five accepted mvp modeling candidate modules"],
+  "worker_entry": "workers/worker_assembly.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["Consumes accepted module files only; does not repair them", "Blade array uses 30 nominal linked instances from one master", "v0.2 workshop gantry/luminaires/lights/floor/wall are review-stage only and not deliverable parts", "Motion smoke is hierarchy-only, not operational certification"],
+  "visual_status": "NOT_REVIEWED"
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/release-lock-v1.schema.json",
+  "title": "AI3D release/runtime dependency lock v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "agent_profile": {
+      "enum": [
+        "codex",
+        "dsh",
+        "shared"
+      ]
+    },
+    "channel": {
+      "enum": [
+        "experimental",
+        "test",
+        "pilot",
+        "production"
+      ]
+    },
+    "core": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "api",
+        "license"
+      ],
+      "additionalProperties": true
+    },
+    "adapter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "license",
+        "manifest_sha256"
+      ],
+      "additionalProperties": true
+    },
+    "runtime_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "license",
+          "source"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "maturity": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "dispatchable": {
+            "type": "boolean"
+          },
+          "license": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "manifest_sha256",
+          "maturity",
+          "channel",
+          "dispatchable",
+          "license",
+          "source"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "created_utc",
+    "agent_profile",
+    "channel",
+    "core",
+    "adapter",
+    "runtime_dependencies",
+    "skills",
+    "artifacts"
+  ],
+  "additionalProperties": true
+}

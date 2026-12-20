@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_emitters","name":"Terran Drone Mining Laser & Engine Tool Pods","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","tool_pods"],
+  "capabilities":["drone.tools.port_mining_laser_pod","drone.tools.starboard_engine_pod","drone.tools.violet_lens_and_orange_vents","drone.tools.ivory_shells_red_trim"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_laser_violet_engine_orange_toolpods_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + toolpod evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_emitters.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Pod functional roles/colors inferred from labels and visible emissives; no operating laser, engine, thrust or thermal simulation","Only two flank pods modeled to labelled hero cues; unseen auxiliary hardware omitted","Static rigid display pose"],
+  "visual_status":"NOT_REVIEWED"
+}

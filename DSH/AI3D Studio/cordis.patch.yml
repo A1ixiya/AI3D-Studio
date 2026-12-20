@@ -1,0 +1,29 @@
+# Self-locating DSH bundle. Paths are resolved from this installed package; no AI3D_Toolkit workspace path is required.
+- insert:
+    - id: ai3d-studio-mvp-adapter
+      name: '@local/ai3d-studio-mvp'
+      config: {}
+    - id: ai3d-studio-mvp-runtime
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ai3d_mvp
+        transport: stdio
+        command: !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:url').fileURLToPath(new (process.getBuiltinModule('node:url').URL)('.', baseUrl)), 'node_modules', '@local', 'ai3d-studio-mvp', 'runtime', 'python', 'python.exe')"
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:url').fileURLToPath(new (process.getBuiltinModule('node:url').URL)('.', baseUrl)), 'node_modules', '@local', 'ai3d-studio-mvp', 'runtime', 'ai3d_toolkit', 'studio_platform', 'runtime', 'mcp_server', 'ai3d_studio_mcp_launch.py')"
+          - '--profile'
+          - 'dsh'
+          - '--home'
+          - !!js "dshHomePath('ai3d-studio-mvp', 'runtime')"
+        cwd: !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:url').fileURLToPath(new (process.getBuiltinModule('node:url').URL)('.', baseUrl)), 'node_modules', '@local', 'ai3d-studio-mvp')"
+        env:
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+          PYTHONDONTWRITEBYTECODE: '1'
+          AI3D_AGENT_PROFILE: 'dsh'
+          AI3D_MVP_OUTPUT_ROOT: !!js "dshHomePath('ai3d-studio-mvp', 'outputs')"
+          AI3D_MVP_BLENDER_EXE: !!js "process.env.AI3D_MVP_BLENDER_EXE ?? ''"
+        toolCallTimeoutMs: 300000
+        startupTimeoutMs: 60000
+        failOnStartupError: true
+        toolLoading: eager

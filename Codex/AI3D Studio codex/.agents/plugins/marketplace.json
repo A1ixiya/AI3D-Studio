@@ -1,0 +1,20 @@
+{
+  "name": "ai3d-studio-codex",
+  "interface": {
+    "displayName": "AI3D Studio for Codex"
+  },
+  "plugins": [
+    {
+      "name": "ai3d-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai3d-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

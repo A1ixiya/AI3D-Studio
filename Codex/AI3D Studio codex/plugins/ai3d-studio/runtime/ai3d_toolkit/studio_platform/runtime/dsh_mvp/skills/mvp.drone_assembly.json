@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_assembly","name":"Terran Drone GPU Assembly & Process Recorder","version":"1.0.0","category":"assembly","domain":["assembly","sci_fi_drone","gpu_rendering","process_recording"],
+  "capabilities":["drone.assembly.consume_six_accepted_modules","drone.assembly.dark_slate_studio","drone.assembly.nvidia_optix_cycles_gpu","drone.assembly.cumulative_stage_render_recording"],
+  "input_schema":"ai3d.dsh_mvp.assembly_request.v1 accepted drone modules + profile terran_mining_drone_v1 + process_order",
+  "output_schema":"AI3D_DRONE_V1_GPU_ASSEMBLY.blend + GPU preview.png + process/stage PNG frames + process/record.json + gpu_render_evidence.json + assembly.json",
+  "dependencies":["ai3d_blender==0.2.0 render helpers","six accepted drone modeling candidates","NVIDIA RTX visible to Blender Cycles (OPTIX/CUDA)"],
+  "worker_entry":"workers/worker_drone_assembly.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Review stage lights/floor/wall are not deliverable drone parts","GPU backend availability depends on recipient hardware/driver; tested on DSH dedicated Blender 5.2.6 + NVIDIA RTX 5070 OptiX","Process frames are actual cumulative renders from the assembled scene, not screen-captured UI video","Static rigid display rig; no hinges/thrust/weapon behavior simulated"],
+  "visual_status":"NOT_REVIEWED"
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/event-v1.schema.json",
+  "title": "AI3D Job/platform Event v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "registry.refreshed",
+        "job.created",
+        "job.started",
+        "job.progress",
+        "job.checkpoint",
+        "job.completed",
+        "job.failed",
+        "job.cancel_requested",
+        "job.cancelled",
+        "job.timed_out",
+        "job.disconnected",
+        "job.reconciliation_required",
+        "artifact.recorded"
+      ]
+    },
+    "actor": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data": {
+      "type": "object"
+    },
+    "prev_hash": {
+      "type": "string"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "seq",
+    "event_id",
+    "timestamp_utc",
+    "event_type",
+    "actor",
+    "job_id",
+    "data",
+    "prev_hash",
+    "hash"
+  ],
+  "additionalProperties": false
+}

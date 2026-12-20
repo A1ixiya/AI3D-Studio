@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_antennae","name":"Terran Drone Four Amber-Tipped Booms","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","antenna_booms"],
+  "capabilities":["drone.antennae.four_diagonal_tapered_rods","drone.antennae.stepped_gimbal_roots","drone.antennae.amber_emissive_tips"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_four_diagonal_amber_tipped_booms_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + boom evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_antennae.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Four-way diagonal symmetry inferred from hero + back/orthographic views; exact root gimbal internal layout unknown","Booms are rigid closed lathes/long rods, not deployed/retracted rig","Amber tips are emissive appearance only"],
+  "visual_status":"NOT_REVIEWED"
+}

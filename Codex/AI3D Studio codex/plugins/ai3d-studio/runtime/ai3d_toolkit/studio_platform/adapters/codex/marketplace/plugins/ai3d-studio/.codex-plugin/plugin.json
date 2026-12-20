@@ -1,0 +1,35 @@
+{
+  "name": "ai3d-studio",
+  "version": "0.4.0-alpha.1",
+  "description": "AI3D Studio for Codex: reference-driven multi-Skill 3D modeling with independent part workers, mesh QA, GPU assembly rendering and bounded visual rework. Codex-native adapter of the self-contained local AI3D MCP runtime.",
+  "author": {
+    "name": "AI3D Toolkit"
+  },
+  "license": "project-local",
+  "keywords": [
+    "ai3d",
+    "3d-modeling",
+    "blender",
+    "hard-surface",
+    "multi-skill",
+    "visual-review"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AI3D Studio",
+    "shortDescription": "Reference-driven multi-Skill 3D modeling with visual rework, running locally in Codex.",
+    "longDescription": "AI3D Studio is a Codex-native local modeling plugin. Give it a reference image and a project description; it decomposes the model, builds separate hard-surface parts with independent Workers, performs mesh QA, assembles and renders the result, then pauses for reference-versus-render visual review. At least three real rework iterations are required before delivery. The plugin bundles its own Python MCP runtime and 14 experimental Skills. A compatible Blender installation is still required; Blender is not bundled. Outputs are experimental technical candidates, not photo-level or game-production certified assets.",
+    "developerName": "AI3D Toolkit",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Local runtime"
+    ],
+    "defaultPrompt": [
+      "Use AI3D Studio to build a detailed 3D model from my reference image.",
+      "Check whether the installed AI3D Studio runtime and its 14 Skills are healthy."
+    ]
+  }
+}

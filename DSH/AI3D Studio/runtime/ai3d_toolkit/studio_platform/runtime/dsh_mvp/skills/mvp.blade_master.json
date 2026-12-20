@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.blade_master",
+  "name": "MVP Experience Blade Master",
+  "version": "0.2.0",
+  "category": "modeling",
+  "domain": ["hard_surface", "rotor", "aero_engine"],
+  "capabilities": ["blade.master.twisted_naca_loft", "module.blade.single_closed_candidate"],
+  "input_schema": "ai3d.modular.skill/1.0 + inputs.params{recipe:naca_twisted_14_sections_v1,nominal_blade_count:28..32}",
+  "output_schema": "ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend",
+  "dependencies": ["ai3d_blender==0.2.0 read-only worker backend", "packages/ai3d_skill_blade_modeling methods (existing experimental project code)"],
+  "worker_entry": "workers/worker_blade_master.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["v0.2 tunes darker forged response only; simplified single master blade, Assembly supplies instances", "Design section coefficients inferred from one perspective image, not measured airfoil data", "Not photo-level; no CFD/strength/manufacturing certification", "No automatic visual PASS"],
+  "visual_status": "NOT_REVIEWED"
+}

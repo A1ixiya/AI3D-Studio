@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/module-artifact-v1.schema.json",
+  "title": "AI3D Module Artifact v1",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "ai3d.modular.skill/1.0"
+    },
+    "status": {
+      "enum": [
+        "SUCCESS",
+        "CANDIDATE",
+        "PARTIAL",
+        "NEEDS_REPAIR",
+        "BLOCKED",
+        "REJECTED"
+      ]
+    },
+    "module_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "blend": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "blend",
+        "sha256"
+      ],
+      "additionalProperties": true
+    },
+    "origin": {
+      "type": "object"
+    },
+    "transform": {
+      "type": "object"
+    },
+    "attachment_points": {
+      "type": "array"
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "material_slots": {
+      "type": "array"
+    },
+    "motion_binding": {
+      "type": "object"
+    },
+    "bounding_box": {
+      "type": "object"
+    },
+    "qa_report": {
+      "type": "object"
+    },
+    "assumptions_and_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "invocation_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol",
+    "status",
+    "module_id",
+    "version",
+    "skill",
+    "geometry",
+    "origin",
+    "transform",
+    "attachment_points",
+    "parent_id",
+    "material_slots",
+    "motion_binding",
+    "bounding_box",
+    "qa_report",
+    "assumptions_and_gaps",
+    "provenance"
+  ],
+  "additionalProperties": true
+}

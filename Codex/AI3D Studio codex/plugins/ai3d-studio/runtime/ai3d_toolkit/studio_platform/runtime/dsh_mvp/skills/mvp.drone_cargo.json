@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_cargo","name":"Terran Drone Cargo Drum & Cage","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","cargo_container"],
+  "capabilities":["drone.cargo.faceted_rust_drum","drone.cargo.beveled_petal_panels","drone.cargo.ivory_truss_cage","drone.cargo.closed_rear_hub"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_rust_cargo_drum_ivory_cage_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + cargo qa_evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_cargo.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Procedural stylization of brown faceted cargo canister and pale cage; panel counts/ridges inferred, not game mesh/topology","No cargo door/internal mechanics or scanned wear","Preliminary PBR only; material grades and exact rust pattern unconfirmed"],
+  "visual_status":"NOT_REVIEWED"
+}

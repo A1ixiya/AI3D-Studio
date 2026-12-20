@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.housing_core",
+  "name": "MVP Front Housing and Rear Core Drum",
+  "version": "0.2.0",
+  "category": "modeling",
+  "domain": ["hard_surface", "housing", "aero_engine"],
+  "capabilities": ["housing.front_ring.layered", "housing.core.revolved", "housing.rear_drum", "housing.inlet_lamps"],
+  "input_schema": "ai3d.modular.skill/1.0 + inputs.params{recipe:front_case_rear_drum_v1,material_preset}",
+  "output_schema": "ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend",
+  "dependencies": ["ai3d_blender==0.2.0 read-only worker backend", "Blender bpy/bmesh/mathutils"],
+  "worker_entry": "workers/worker_housing_core.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["v0.2 adds layered inlet/casing bands, front fasteners, cast gearbox cover, rear machined beads and top reservoir; still simplified procedural geometry, not photoreal casting or complete internals", "Fine surface cracks, cast marks and hidden parts remain omitted", "Envelope radius is design approximation used only for MVP clearance rule"],
+  "visual_status": "NOT_REVIEWED"
+}

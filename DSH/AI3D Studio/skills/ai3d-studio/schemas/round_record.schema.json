@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai3d.visual_round_record.v1",
+  "title": "AI3D visual rework round record",
+  "type": "object",
+  "required": ["schema", "project_id", "round", "kind", "render_path", "render_sha256", "findings", "actions", "version_after", "outcome"],
+  "properties": {
+    "schema": {"const": "ai3d.visual_round_record.v1"},
+    "project_id": {"type": "string"},
+    "round": {"type": "integer", "minimum": 0, "maximum": 5},
+    "kind": {"enum": ["baseline_review", "rework", "final_acceptance"]},
+    "render_path": {"type": "string"},
+    "render_sha256": {"type": "string"},
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "actions": {"type": "array", "items": {"type": "object", "required": ["finding_id", "action", "changed_files_or_objects"], "properties": {"finding_id": {"type": "string"}, "action": {"type": "string"}, "changed_files_or_objects": {"type": "array", "items": {"type": "string"}}, "result": {"type": "string"}}}},
+    "version_before": {"type": "string"},
+    "version_after": {"type": "string"},
+    "outcome": {"enum": ["improved", "mixed", "regressed_rolled_back", "no_change_required_after_min_rounds", "blocked"]},
+    "rework_rounds_completed": {"type": "integer", "minimum": 0},
+    "accepted": {"type": "boolean"},
+    "notes": {"type": "string"}
+  }
+}

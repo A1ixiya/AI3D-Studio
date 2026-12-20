@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_frame","name":"Terran Drone Armored Chassis & Red Collar","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","armor_chassis"],
+  "capabilities":["drone.frame.dark_structural_barrel","drone.frame.oxide_red_outer_collar","drone.frame.beveled_ivory_armor_shells","drone.frame.hardpoint_saddles","drone.frame.cable_harness"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_red_ring_ivory_armor_chassis_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + frame evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_frame.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Beveled armor shells and red collar are visual interpretation, not production topology or exact panel layout","Underside/far-side armor inferred","No scanned wear; saddle placement only visual support, no mechanical load analysis"],
+  "visual_status":"NOT_REVIEWED"
+}

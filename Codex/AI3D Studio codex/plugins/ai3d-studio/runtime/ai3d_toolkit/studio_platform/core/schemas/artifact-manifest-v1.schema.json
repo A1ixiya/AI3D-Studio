@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/artifact-manifest-v1.schema.json",
+  "title": "AI3D immutable Artifact manifest v1",
+  "type":"object",
+  "additionalProperties": false,
+  "required":["schema_version","artifact_id","version","kind","sha256","bytes","created_utc","producer","media_type","immutable","metadata"],
+  "properties":{
+    "schema_version":{"const":"1.0"},
+    "artifact_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},
+    "version":{"type":"string","minLength":1},
+    "kind":{"type":"string","minLength":1},
+    "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "bytes":{"type":"integer","minimum":0},
+    "created_utc":{"type":"string","format":"date-time"},
+    "producer":{"type":"object","required":["component","version","agent_profile"],"properties":{"component":{"type":"string"},"version":{"type":"string"},"agent_profile":{"type":"string"}},"additionalProperties":true},
+    "media_type":{"type":"string","minLength":1},
+    "immutable":{"const":true},
+    "metadata":{"type":"object"}
+  }
+}

@@ -1,0 +1,875 @@
+{
+  "schema": "ai3d.skill_cards.v1",
+  "updated_utc": "2026-12-20T05:27:28.242858+00:00",
+  "notes": "Compact routing index. All listed external skill bodies are imported from pinned archives under vendor/. Cards never outrank AI3D core rules.",
+  "never_auto_load": [
+    {
+      "id": "cc.text_to_blender",
+      "reason": "competing top-level orchestrator; absorb execution rules only"
+    },
+    {
+      "id": "cc.blender_skill_harmonizer",
+      "reason": "competing meta-orchestrator"
+    },
+    {
+      "id": "cc.quality_refinement_autoloop",
+      "reason": "meta skill-development loop, not model visual rework"
+    },
+    {
+      "id": "xliu.production_router",
+      "reason": "competing state authority; AI3D owns routing, stages and rounds"
+    }
+  ],
+  "tools_canonical": [
+    "execute_blender_code",
+    "get_scene_info",
+    "look",
+    "file_read",
+    "shell_python"
+  ],
+  "cards": [
+    {
+      "id": "cc.blender_modeling",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-modeling/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "blockout",
+        "modeling",
+        "detail",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "vehicle",
+        "mecha",
+        "space_station",
+        "architecture",
+        "prop"
+      ],
+      "tags": [
+        "mesh",
+        "hard_surface",
+        "primitives",
+        "bmesh",
+        "modifiers",
+        "bevel",
+        "boolean_opening",
+        "subdivision",
+        "shape_refinement",
+        "api_troubleshooting"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked",
+        "text"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "medium",
+      "summary": "Concise practical mesh creation, primitives, hard-surface edits, modifier stacks and bmesh recipes with Blender version troubleshooting.",
+      "exclude_when": [
+        "large repetition systems",
+        "causal material forensics",
+        "orthographic full reconstruction by itself"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-modeling/SKILL.md",
+      "upstream_path": "plugin/skills/blender-modeling/SKILL.md"
+    },
+    {
+      "id": "cc.blender_materials",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-materials/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "surfacing",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "space_station",
+        "vehicle",
+        "prop"
+      ],
+      "tags": [
+        "material",
+        "pbr",
+        "principled_bsdf",
+        "metal",
+        "glass",
+        "emission",
+        "procedural_material",
+        "roughness",
+        "color_adjustment"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "medium",
+      "summary": "Practical Principled BSDF recipes for metals, glass, emissions, procedural surface variation and Blender 5.x input compatibility.",
+      "exclude_when": [
+        "causal wear auditing at production scale",
+        "lighting direction inference"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-materials/SKILL.md",
+      "upstream_path": "plugin/skills/blender-materials/SKILL.md"
+    },
+    {
+      "id": "cc.blender_lighting",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-lighting/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "lighting",
+        "render",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "space_station",
+        "prop"
+      ],
+      "tags": [
+        "lighting",
+        "three_point",
+        "studio",
+        "hdri",
+        "rim_light",
+        "exposure"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info",
+        "look"
+      ],
+      "cost": "medium",
+      "summary": "Three-point, studio, HDRI and subject-aware lighting recipes for readable renders.",
+      "exclude_when": [
+        "reference-light source inference/audit",
+        "when lighting would hide failed geometry"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-lighting/SKILL.md",
+      "upstream_path": "plugin/skills/blender-lighting/SKILL.md"
+    },
+    {
+      "id": "cc.blender_cameras",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-cameras/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "render",
+        "rework"
+      ],
+      "object_types": [
+        "general"
+      ],
+      "tags": [
+        "camera",
+        "focal_length",
+        "composition",
+        "depth_of_field",
+        "framing"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "low",
+      "summary": "Camera creation, lens choice, framing, depth of field and shot composition recipes.",
+      "exclude_when": [
+        "using camera tricks to hide wrong model dimensions"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-cameras/SKILL.md",
+      "upstream_path": "plugin/skills/blender-cameras/SKILL.md"
+    },
+    {
+      "id": "cc.blender_rendering",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-rendering/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "render",
+        "review"
+      ],
+      "object_types": [
+        "general"
+      ],
+      "tags": [
+        "render",
+        "cycles",
+        "eevee",
+        "samples",
+        "denoise",
+        "color_management",
+        "final_image"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "look"
+      ],
+      "cost": "medium",
+      "summary": "Cycles/EEVEE configuration, samples, denoising, color management and reliable render output.",
+      "exclude_when": [
+        "material authoring when no render is requested"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-rendering/SKILL.md",
+      "upstream_path": "plugin/skills/blender-rendering/SKILL.md"
+    },
+    {
+      "id": "cc.blender_export",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-export/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "export",
+        "delivery"
+      ],
+      "object_types": [
+        "general"
+      ],
+      "tags": [
+        "export",
+        "glb",
+        "gltf",
+        "fbx",
+        "obj",
+        "usd",
+        "stl",
+        "reimport"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "shell_python"
+      ],
+      "cost": "low",
+      "summary": "Target-specific export settings and checks for glTF/GLB, FBX, OBJ, USD and STL.",
+      "exclude_when": [
+        "before final geometry and visual acceptance",
+        "as a substitute for editable .blend"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-export/SKILL.md",
+      "upstream_path": "plugin/skills/blender-export/SKILL.md"
+    },
+    {
+      "id": "cc.blender_uv_texturing",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/blender-uv-texturing/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "surfacing",
+        "detail"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "prop"
+      ],
+      "tags": [
+        "uv",
+        "unwrap",
+        "texture",
+        "atlas",
+        "decal",
+        "bake",
+        "lightmap"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "medium",
+      "summary": "UV unwrap/projection, atlas mapping, decals, baking and lightmaps when actual textures/UV are needed.",
+      "exclude_when": [
+        "simple object where material and geometry are sufficient"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/blender-uv-texturing/SKILL.md",
+      "upstream_path": "plugin/skills/blender-uv-texturing/SKILL.md"
+    },
+    {
+      "id": "cc.reference_look_calibration",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/reference-look-calibration/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "lighting",
+        "rework",
+        "review"
+      ],
+      "object_types": [
+        "general",
+        "prop",
+        "space_station"
+      ],
+      "tags": [
+        "look_match",
+        "color_calibration",
+        "brightness",
+        "accent_glow",
+        "render_match",
+        "reference_look"
+      ],
+      "input_modes": [
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "file_read",
+        "shell_python",
+        "execute_blender_code",
+        "look"
+      ],
+      "cost": "medium",
+      "summary": "Measured look calibration for crop, brightness, saturation, hues, accents and glow after structural/normative geometry passes.",
+      "exclude_when": [
+        "structure or topology mismatch",
+        "single-image perspective when only silhouette metrics are intended"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/reference-look-calibration/SKILL.md",
+      "upstream_path": "plugin/skills/reference-look-calibration/SKILL.md"
+    },
+    {
+      "id": "cc.reference_to_3d",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/reference-to-3d/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "understanding",
+        "modeling"
+      ],
+      "object_types": [
+        "template",
+        "logo",
+        "mascot",
+        "product_art"
+      ],
+      "tags": [
+        "orthographic",
+        "template_lock",
+        "wireframe",
+        "texture_atlas",
+        "contour_mesh",
+        "one_to_one"
+      ],
+      "input_modes": [
+        "orthographic_multiview",
+        "wireframe",
+        "texture_atlas"
+      ],
+      "requires_tools": [
+        "file_read",
+        "shell_python",
+        "execute_blender_code",
+        "look"
+      ],
+      "cost": "high",
+      "summary": "Source-locked reconstruction for orthographic sheets, wireframe templates, texture atlases and mascot/logo artwork.",
+      "exclude_when": [
+        "single_perspective_concept",
+        "photo without controlled orthographic views",
+        "C4 hard-surface object without template"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/reference-to-3d/SKILL.md",
+      "upstream_path": "plugin/skills/reference-to-3d/SKILL.md"
+    },
+    {
+      "id": "cc.multiview_fit_loop",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/multiview-fit-loop/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "validation",
+        "rework"
+      ],
+      "object_types": [
+        "template",
+        "logo",
+        "mascot",
+        "prop"
+      ],
+      "tags": [
+        "silhouette_iou",
+        "orthographic",
+        "multiview",
+        "bbox",
+        "centroid",
+        "fit_repair"
+      ],
+      "input_modes": [
+        "orthographic_multiview"
+      ],
+      "requires_tools": [
+        "file_read",
+        "shell_python",
+        "execute_blender_code",
+        "look"
+      ],
+      "cost": "medium",
+      "summary": "Closed-loop silhouette/bbox/centroid fitting against mutually consistent orthographic templates.",
+      "exclude_when": [
+        "single_perspective_concept",
+        "uncalibrated camera photo",
+        "contradictory templates"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/multiview-fit-loop/SKILL.md",
+      "upstream_path": "plugin/skills/multiview-fit-loop/SKILL.md"
+    },
+    {
+      "id": "cc.source_part_segmentation",
+      "source": "RobLe3/cc-blender-skill",
+      "path": "vendor/cc-blender-skill/skills/source-part-segmentation/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "understanding"
+      ],
+      "object_types": [
+        "template",
+        "logo",
+        "mascot",
+        "texture_atlas"
+      ],
+      "tags": [
+        "mask",
+        "segmentation",
+        "overlapping_parts",
+        "texture_atlas",
+        "wireframe",
+        "source_inventory"
+      ],
+      "input_modes": [
+        "orthographic_multiview",
+        "wireframe",
+        "texture_atlas"
+      ],
+      "requires_tools": [
+        "file_read",
+        "shell_python"
+      ],
+      "cost": "medium",
+      "summary": "Deterministic masks and named source inventory for overlapping designed 2D parts in templates/atlases.",
+      "exclude_when": [
+        "single_perspective_concept semantic 3D decomposition by itself"
+      ],
+      "availability": "available",
+      "local_path": "vendor/cc-blender-skill/skills/source-part-segmentation/SKILL.md",
+      "upstream_path": "plugin/skills/source-part-segmentation/SKILL.md"
+    },
+    {
+      "id": "xliu.reference_reconstruction",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-reference-reconstruction/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "understanding",
+        "blockout",
+        "validation"
+      ],
+      "object_types": [
+        "general",
+        "space_station",
+        "vehicle",
+        "mecha",
+        "architecture",
+        "environment",
+        "complex_scene"
+      ],
+      "tags": [
+        "reference_analysis",
+        "spatial_hypothesis",
+        "occlusion",
+        "negative_space",
+        "connectivity",
+        "scale",
+        "p0_p1_p2",
+        "uncertainty",
+        "silhouette",
+        "cross_view"
+      ],
+      "input_modes": [
+        "single_perspective_concept",
+        "photo",
+        "orthographic_multiview",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "file_read",
+        "execute_blender_code",
+        "get_scene_info",
+        "look"
+      ],
+      "cost": "high",
+      "summary": "Evidence-based reference audit: observed vs inferred, spatial/occlusion/connectivity hypotheses, measurable convergence gates. Disable optional generative depth/white guides.",
+      "exclude_when": [
+        "simple text-only request",
+        "orthographic template pipeline is a better exact fit",
+        "using one camera match as proof of depth"
+      ],
+      "availability": "available",
+      "adaptations": [
+        "disable reference_derivatives generative guide branch",
+        "AI3D router owns state"
+      ],
+      "local_path": "vendor/xliu-production-skills/blender-reference-reconstruction/SKILL.md",
+      "upstream_path": "blender-reference-reconstruction/SKILL.md"
+    },
+    {
+      "id": "xliu.direct_surface_modeling",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-direct-surface-modeling/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "modeling",
+        "detail",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "space_station",
+        "vehicle",
+        "mecha",
+        "architecture"
+      ],
+      "tags": [
+        "mesh",
+        "hard_surface",
+        "bmesh",
+        "subdivision",
+        "boolean_opening",
+        "displace",
+        "remesh",
+        "retopology",
+        "connection",
+        "construction_method"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info",
+        "look"
+      ],
+      "cost": "high",
+      "summary": "Topology-first formal construction: direct mesh/BMesh, Boolean openings, relief, remesh/retopo and real connections, with native generator ownership.",
+      "exclude_when": [
+        "trivial basic primitive where concise cc recipe is faster",
+        "large regular repetition better owned by procedural systems"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-direct-surface-modeling/SKILL.md",
+      "upstream_path": "blender-direct-surface-modeling/SKILL.md"
+    },
+    {
+      "id": "xliu.assembly_structure",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-assembly-structure/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "modeling",
+        "assembly",
+        "validation"
+      ],
+      "object_types": [
+        "space_station",
+        "vehicle",
+        "mecha",
+        "machine",
+        "architecture",
+        "modular_asset"
+      ],
+      "tags": [
+        "part_graph",
+        "manufacturing_boundaries",
+        "seams",
+        "mating_interfaces",
+        "pivots",
+        "hierarchy",
+        "clearance",
+        "modular",
+        "connection"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "high",
+      "summary": "Assembly Part Graphs by manufacturing/motion/material interface, object boundaries, seams, mating interfaces, pivots and structural validation.",
+      "exclude_when": [
+        "single monolithic organic blob",
+        "when no assembly hierarchy is needed"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-assembly-structure/SKILL.md",
+      "upstream_path": "blender-assembly-structure/SKILL.md"
+    },
+    {
+      "id": "xliu.procedural_systems",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-procedural-systems/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "modeling",
+        "detail",
+        "systems"
+      ],
+      "object_types": [
+        "space_station",
+        "architecture",
+        "machine",
+        "modular_asset",
+        "hard_surface"
+      ],
+      "tags": [
+        "repetition",
+        "array",
+        "instancing",
+        "curves",
+        "profile_sweep",
+        "truss",
+        "solar_array",
+        "panels",
+        "louver",
+        "radial_array",
+        "geometry_nodes_fields",
+        "procedural_system"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "high",
+      "summary": "Choose and own Array/instances/curves/Geometry Nodes for repeated stations, modules, solar wings, grilles, frames and pipes; preserve parametric sources and evaluated counts.",
+      "exclude_when": [
+        "one unique static form with no repetition",
+        "simple one-off copy where cc modeling is faster"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-procedural-systems/SKILL.md",
+      "upstream_path": "blender-procedural-systems/SKILL.md"
+    },
+    {
+      "id": "xliu.geometry_nodes_studio",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-geometry-nodes-studio/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "modeling",
+        "systems"
+      ],
+      "object_types": [
+        "general",
+        "architecture",
+        "modular_asset",
+        "hard_surface"
+      ],
+      "tags": [
+        "geometry_nodes",
+        "fields",
+        "adaptive_variation",
+        "scatter",
+        "procedural_topology",
+        "distributed_variation"
+      ],
+      "input_modes": [
+        "freeform"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "high",
+      "summary": "Dedicated node-graph construction only when fields, adaptive variation, reusable topology or coordinated distribution outweigh simpler native modifiers.",
+      "exclude_when": [
+        "ordinary Array/Bevel/Mirror/Solidify",
+        "one-off hand-built geometry"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-geometry-nodes-studio/SKILL.md",
+      "upstream_path": "blender-geometry-nodes-studio/SKILL.md"
+    },
+    {
+      "id": "xliu.material_surfacing",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-material-surfacing/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "surfacing",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "space_station",
+        "architecture",
+        "prop"
+      ],
+      "tags": [
+        "material",
+        "pbr",
+        "physical_scale",
+        "metal",
+        "aging",
+        "wear",
+        "causal_wear",
+        "wetness",
+        "layered_material",
+        "material_audit"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info",
+        "look"
+      ],
+      "cost": "high",
+      "summary": "Production PBR with substrate/coating/aging causality, mapped scale, layered masks and material-response validation for demanding or reference-critical surfaces.",
+      "exclude_when": [
+        "quick flat color or basic Principled material where cc is more efficient",
+        "before geometry gates"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-material-surfacing/SKILL.md",
+      "upstream_path": "blender-material-surfacing/SKILL.md"
+    },
+    {
+      "id": "xliu.lighting_analysis",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-lighting-analysis/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "lighting",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "space_station",
+        "environment"
+      ],
+      "tags": [
+        "reference_lighting",
+        "light_direction",
+        "gray_light",
+        "sun",
+        "world_lighting",
+        "lighting_audit"
+      ],
+      "input_modes": [
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info",
+        "look"
+      ],
+      "cost": "high",
+      "summary": "Infer accountable light sources and build neutral gray-light to production-light evidence for reference-driven scenes.",
+      "exclude_when": [
+        "studio product lighting where cc recipes suffice",
+        "using lighting to hide modeling defects"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-lighting-analysis/SKILL.md",
+      "upstream_path": "blender-lighting-analysis/SKILL.md"
+    },
+    {
+      "id": "xliu.geometry_validation",
+      "source": "XliuXjianX/blender-production-skills",
+      "path": "vendor/xliu-production-skills/blender-geometry-validation/SKILL.md",
+      "role": "specialist",
+      "stages": [
+        "validation",
+        "review",
+        "rework"
+      ],
+      "object_types": [
+        "general",
+        "hard_surface",
+        "space_station",
+        "vehicle",
+        "mecha",
+        "architecture"
+      ],
+      "tags": [
+        "validation",
+        "topology",
+        "manifold",
+        "nonmanifold",
+        "degenerate",
+        "normals",
+        "clearance",
+        "collision",
+        "connection",
+        "performance",
+        "evidence"
+      ],
+      "input_modes": [
+        "freeform",
+        "reference_locked"
+      ],
+      "requires_tools": [
+        "execute_blender_code",
+        "get_scene_info"
+      ],
+      "cost": "high",
+      "summary": "Independent geometry/relationship/performance validation with evidence reports and rollback recommendations; does not own route or accept visual quality.",
+      "exclude_when": [
+        "intentionally open thin panels without documented exception",
+        "as a substitute for visual review"
+      ],
+      "availability": "available",
+      "local_path": "vendor/xliu-production-skills/blender-geometry-validation/SKILL.md",
+      "upstream_path": "blender-geometry-validation/SKILL.md"
+    }
+  ]
+}

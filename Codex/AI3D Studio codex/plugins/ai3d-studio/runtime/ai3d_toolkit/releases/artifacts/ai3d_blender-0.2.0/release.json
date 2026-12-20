@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "package": "ai3d_blender",
+  "version": "0.2.0",
+  "built_at_utc": "2026-12-19T13:32:27.380877+00:00",
+  "source_relative": "packages/ai3d_blender/src/ai3d_blender",
+  "immutable": true,
+  "tree_sha256": "f166a1a14533efef2c56a0f42c8d7b848a1a29351bcd1e860ca3bbe2d04a7555",
+  "files": [
+    {
+      "path": "ai3d_blender/__init__.py",
+      "sha256": "c3fcc45ae5c73ed1e043dc7d991e163abcf51b314a56ab71db7d2c6a759c8f86",
+      "bytes": 826
+    },
+    {
+      "path": "ai3d_blender/contracts.py",
+      "sha256": "4eb15ddea94919e1959dbe1deb7e2f8a2320faf3ba99888d4a613f3501a589e8",
+      "bytes": 4282
+    },
+    {
+      "path": "ai3d_blender/diagnostics.py",
+      "sha256": "cfe26543b33320e5aa849f4affc748ebc45c2f592d1b31f74261b3ffb4782791",
+      "bytes": 1069
+    },
+    {
+      "path": "ai3d_blender/geometry.py",
+      "sha256": "62f33fb67303cddb9c50e03a42c64d550318411b6dd794dece0aea14bc269136",
+      "bytes": 7675
+    },
+    {
+      "path": "ai3d_blender/materials.py",
+      "sha256": "abd546a9eeb0153159cc62de022a9aa71649cfb5cf77fd1a51857f9114c8800f",
+      "bytes": 3764
+    },
+    {
+      "path": "ai3d_blender/qa.py",
+      "sha256": "8c6388bebeda2bf6c9319a618ca644c6b33d928829600715c88fec63327fafee",
+      "bytes": 2001
+    },
+    {
+      "path": "ai3d_blender/render.py",
+      "sha256": "a14f2e22acd06c9f8b60aad786904220482644402a8e9be22e6520a6bc6d2cd4",
+      "bytes": 2577
+    },
+    {
+      "path": "ai3d_blender/version.py",
+      "sha256": "919aa931932de74af7a169760c899bfecfdaa89c4d1b165066de618a1a394f5a",
+      "bytes": 147
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai3d.review_finding.v1",
+  "title": "AI3D structured visual finding",
+  "type": "object",
+  "required": ["schema", "id", "round", "severity", "category", "part_ids", "evidence", "defect", "action", "acceptance", "status"],
+  "properties": {
+    "schema": {"const": "ai3d.review_finding.v1"},
+    "id": {"type": "string"},
+    "round": {"type": "integer", "minimum": 0},
+    "severity": {"enum": ["critical", "major", "minor"]},
+    "category": {"enum": ["missing_subsystem", "topology", "proportion", "silhouette", "detail_density", "material", "lighting", "assembly", "editability"]},
+    "part_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "evidence": {"type": "string", "minLength": 1},
+    "defect": {"type": "string", "minLength": 1},
+    "action": {"type": "string", "minLength": 1},
+    "acceptance": {"type": "string", "minLength": 1},
+    "status": {"enum": ["open", "in_progress", "resolved", "rolled_back", "unverifiable"]},
+    "result_version": {"type": "string"},
+    "comparison": {"enum": ["improved", "unchanged", "regressed", "not_yet_checked"]}
+  }
+}

@@ -1,0 +1,13 @@
+# Preserve distributed binaries and vendored files byte-for-byte on every platform.
+* -text
+*.exe binary
+*.dll binary
+*.pyd binary
+*.lib binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.gif binary
+*.woff binary

@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.visual_review",
+  "name": "MVP Rendered Visual Comparator and Rework Router",
+  "version": "0.2.0",
+  "category": "visual_review",
+  "domain": ["visual_qa", "render_comparison", "defect_routing", "aero_engine"],
+  "capabilities": ["visual.compare_reference_and_actual_render", "visual.objective_image_probes", "visual.dsh_multimodal_assessment", "visual.bounded_finding_routing", "visual.re_review_after_rerender"],
+  "input_schema": "ai3d.dsh_mvp.visual_review_packet.v1 {reference.png, actual assembly preview.png, round} + DSH mvp_submit_visual_review {reviewer, assessment, findings[]}",
+  "output_schema": "ai3d.dsh_mvp.visual_review.v1 report + side_by_side comparison.png + objective image_metrics.json + routed finding actions",
+  "dependencies": ["latest accepted Assembly preview", "supplied reference image", "DSH multimodal reviewer via MCP", "ai3d_dsh_mvp.visual_rules bounded rework vocabulary"],
+  "worker_entry": "workers/worker_visual_review.py",
+  "qa_entry": "workers/worker_visual_review.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["HARD DELIVERY GATE: at least 3 completed reference-comparison rework iterations are required before acceptance or delivery; early accept submissions are rejected and the default rework budget is 5 rounds", "Semantic comparison is DSH multimodal agent-in-the-loop, not an independent trained aesthetic critic or automatic photo-level PASS", "Objective probes measure global sRGB/luminance/colour/gradient statistics only; they do not decide visual quality", "Only pre-reviewed bounded rework actions are accepted; arbitrary code or open-ended edits are rejected", "Bounded rework rounds may reduce observed gaps without achieving photoreal reference fidelity", "Manifest visual_status is the default experimental Skill status, not the explicit run-level reviewer result"],
+  "visual_status": "NOT_REVIEWED"
+}

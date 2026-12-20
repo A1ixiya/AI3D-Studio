@@ -1,0 +1,124 @@
+{
+  "schema_version": "ai3d.dsh_bundle.build_info.v1",
+  "name": "@local/ai3d-studio-mvp",
+  "version": "1.1.3",
+  "built_utc": "2026-12-19T19:46:52.260246+00:00",
+  "dsh_engines": "^0.3.0-rc.3",
+  "runtime_python": "CPython 3.12 (vendored standalone Windows x64 + MCP dependencies)",
+  "python_source": "<USER_HOME>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none",
+  "site_packages": "D:\\ai工具\\blender-mcp-runtime\\Lib\\site-packages",
+  "vendored_application": "runtime/ai3d_toolkit",
+  "included_skill_manifests": [
+    "mvp.assembly",
+    "mvp.blade_master",
+    "mvp.drone_antennae",
+    "mvp.drone_assembly",
+    "mvp.drone_cargo",
+    "mvp.drone_emitters",
+    "mvp.drone_frame",
+    "mvp.drone_hatch",
+    "mvp.drone_sensors",
+    "mvp.housing_core",
+    "mvp.piping",
+    "mvp.rotor_hub_spinner",
+    "mvp.support_skid",
+    "mvp.visual_review"
+  ],
+  "mcp_server_name": "ai3d_mvp",
+  "mcp_tools_expected": 18,
+  "file_count": 5035,
+  "unpacked_bytes": 101090741,
+  "blender_bundled": false,
+  "telemetry": false,
+  "finalized_utc": "2026-12-20T07:06:45.889180+00:00",
+  "final_folder_name": "AI3D Studio",
+  "runtime_versions": {
+    "mcp_server": "1.0.0",
+    "procedural": "1.1.1",
+    "mvp": "0.3.1a1",
+    "core": "0.1.0a2"
+  },
+  "visual_review_policy": {
+    "min_rework_rounds_before_delivery": 3,
+    "max_rework_rounds": 5,
+    "early_acceptance_allowed": false
+  },
+  "source_snapshot": "<AI3D_TOOLKIT>\\deliverables\\DSH_PLUGIN_AI3D_STUDIO_MVP\\ai3d-studio-mvp",
+  "cache_files_excluded": [
+    "__pycache__",
+    "*.pyc",
+    "*.pyo"
+  ],
+  "repack_notes": "Snapshot includes later installed-plugin updates to workflow/planner/service/visual review/server/docs/locale; old tgz in deliverables is an earlier snapshot.",
+  "activation_config": "Self-locating via Loader baseUrl -> profile/node_modules/@local/ai3d-studio-mvp; avoids process-local resolver negative cache after reinstall.",
+  "cordis_patch_sha256": "ae906bc8d8b2d462f4673ba0670245d202e0a1cfb6d28fd5d7719679e764bc1f",
+  "release": "V1",
+  "tools_total": 29,
+  "tools_legacy_plus_mvp": 18,
+  "tools_procedural": [
+    "proc_skill_search",
+    "proc_skill_get",
+    "proc_run_start",
+    "proc_run_plan",
+    "proc_record_build",
+    "proc_record_gate",
+    "proc_begin_review",
+    "proc_submit_review",
+    "proc_complete_rework",
+    "proc_deliver",
+    "proc_run_status"
+  ],
+  "native_skill_registered": "ai3d-studio",
+  "skill_cards_available": 19,
+  "vendored_skill_sources": [
+    "RobLe3/cc-blender-skill v1.4.0 (30 skill dirs)",
+    "XliuXjianX/blender-production-skills (15 skill dirs)"
+  ],
+  "procedural_hard_gate": {
+    "min_rework_rounds": 3,
+    "max_rework_rounds": 5,
+    "early_acceptance_allowed": false
+  },
+  "verification": {
+    "raw_mcp_tools": 29,
+    "native_skill_catalog_load": "PASS",
+    "live_dsh_real_blender_mcp_smoke": "PASS integration scope only",
+    "smoke_rework_rounds": 3,
+    "smoke_meshes": [
+      373,
+      625,
+      849,
+      1021
+    ],
+    "smoke_polygons": [
+      8076,
+      13100,
+      17652,
+      28940
+    ],
+    "smoke_event_head": "7f484fa6015f1ff9265da7c92596a6cf230f48a828dd8b39e57bde3e9cfaf782",
+    "smoke_delivery_manifest_sha256": "fe0ca8dd979f6e279088aaa7d95e694a82cd53d771ad499b14b933def0b24a6a",
+    "smoke_scope_note": "Compact procedural station proxy proves tool integration; still much simpler than the complex reference; not production visual fidelity acceptance."
+  },
+  "procedural_1_1_upgrade": {
+    "task_adaptive_modes": [
+      "reference_guided",
+      "reference_locked",
+      "expressive_scene"
+    ],
+    "task_scoped_physical_assembly": true,
+    "universal_connectivity_rule_for_landscape": false,
+    "complex_reference_priority_order": [
+      "macro_structure_topology_scale_and_complexity_preservation",
+      "subsystem_inventory_diversity_and_module_variation",
+      "geometric_detail_hierarchy_density_and_construction_readability",
+      "design_coherence_and_physical_plausibility_without_simplification",
+      "reference_style_material_and_lighting_as_final_polish"
+    ],
+    "unresolved_findings_gate": "OPEN_FINDINGS_REMAIN until explicitly resolved with evidence",
+    "unit_test": "PROCEDURAL_BACKEND_UNIT_OK exit0; procedural1.1.1; live DSH reload PID4784",
+    "live_dsh_reload": "PID4784 procedural1.1.1 native skill ai3d-studio",
+    "codex_sync": "V1 package version1.1.1 installed with codex plugin add to cache1.1.1; actual cache smoke PASS 29 tools procedural1.1.1 reference_mode/physical_assembly schema; old1.0.0 MCP child stopped, new Codex session will launch1.1.1"
+  },
+  "package_revision_note": "1.1.3 = user-facing concise positioning: decompose reference, intelligently invoke skills, build part by part. Runtime unchanged at procedural 1.1.1."
+}

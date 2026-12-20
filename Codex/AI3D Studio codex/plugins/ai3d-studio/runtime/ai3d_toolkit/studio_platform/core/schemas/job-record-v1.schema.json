@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai3d.local/schemas/job-record-v1.schema.json",
+  "title": "AI3D JobRecord v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "invocation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "agent_profile": {
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "experimental",
+        "pilot",
+        "test"
+      ]
+    },
+    "status": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "CANCELLING",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED",
+        "TIMING_OUT",
+        "TIMED_OUT",
+        "DISCONNECTED",
+        "UNCERTAIN_RECONCILIATION_REQUIRED",
+        "REJECTED"
+      ]
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "updated_utc": {
+      "type": "string"
+    },
+    "timeout_sec": {
+      "type": "number",
+      "positive": true
+    },
+    "work_dir": {
+      "type": "string"
+    },
+    "artifact_dir": {
+      "type": "string"
+    },
+    "log_dir": {
+      "type": "string"
+    },
+    "checkpoint_dir": {
+      "type": "string"
+    },
+    "worker_template": {
+      "type": "string"
+    },
+    "pid": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cancel_requested": {
+      "type": "boolean"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "checkpoint_ids": {
+      "type": "array"
+    },
+    "qa_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "run_id",
+    "invocation_sha256",
+    "skill_id",
+    "skill_version",
+    "agent_profile",
+    "channel",
+    "status",
+    "created_utc",
+    "updated_utc",
+    "timeout_sec",
+    "work_dir",
+    "artifact_dir",
+    "log_dir",
+    "checkpoint_dir",
+    "worker_template",
+    "pid",
+    "exit_code",
+    "cancel_requested",
+    "attempts",
+    "artifacts",
+    "checkpoint_ids",
+    "qa_artifact_id",
+    "result_artifact_id",
+    "error"
+  ],
+  "additionalProperties": true
+}

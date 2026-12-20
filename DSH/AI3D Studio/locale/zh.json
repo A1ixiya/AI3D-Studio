@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI3D Studio V1",
+    "description": "拆解参考图，智能调用skill，分部份完成建模。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

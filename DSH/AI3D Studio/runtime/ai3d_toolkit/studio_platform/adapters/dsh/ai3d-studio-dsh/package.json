@@ -1,0 +1,28 @@
+{
+  "name": "@local/ai3d-studio-dsh",
+  "version": "0.1.0-alpha.3",
+  "private": true,
+  "license": "project-local",
+  "type": "module",
+  "description": "AI3D Studio thin DSH/Cordis adapter: shared read-only MCP facade and registry/runtime contracts (A2).",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "skills",
+    "scripts",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

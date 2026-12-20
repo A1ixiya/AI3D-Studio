@@ -1,0 +1,17 @@
+{
+  "skill_id": "mvp.support_skid",
+  "name": "MVP Support Skid and Pedestals",
+  "version": "0.2.0",
+  "category": "modeling",
+  "domain": ["hard_surface", "support_structure", "aero_engine"],
+  "capabilities": ["support.skid.fabricated_base", "support.pedestal.pairs", "support.hazard_markings"],
+  "input_schema": "ai3d.modular.skill/1.0 + inputs.params{recipe:heavy_skid_pedestal_v1,material_preset}",
+  "output_schema": "ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend",
+  "dependencies": ["ai3d_blender==0.2.0 read-only worker backend", "Blender bpy/bmesh"],
+  "worker_entry": "workers/worker_support_skid.py",
+  "qa_entry": "workers/worker_qa.py",
+  "maturity": "EXPERIMENTAL",
+  "dispatch_enabled": true,
+  "known_limitations": ["v0.2 adds multi-pedestal cradle silhouette, angled caps, gussets, fastener meshes and hazard plates; still beveled-primitive stylisation, not reference-exact fabrication", "No structural/load analysis; pedestal contact is visual placement only", "No automatic visual PASS"],
+  "visual_status": "NOT_REVIEWED"
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "ai3d.public_release_manifest.v1",
+  "product": "AI3D Studio",
+  "release": "V1",
+  "package_version": "1.1.3",
+  "runtime_versions": {
+    "ai3d_mcp_server": "1.0.0",
+    "procedural": "1.1.1",
+    "retained_mvp": "0.3.1a1",
+    "core": "0.1.0a2"
+  },
+  "generated_utc": "2026-12-20T10:16:43.959343+00:00",
+  "license": "MIT for original project code; third-party components retain their own licenses (see THIRD_PARTY_NOTICES.md)",
+  "intended_platform": "Windows 10/11 x64 with a separately installed and configured Blender MCP",
+  "counts": {
+    "native_orchestrator_skills": 1,
+    "on_demand_registered_skill_cards": 19,
+    "skill_cards_available": 19,
+    "upstream_skill_directories_archived": 45,
+    "built_in_mcp_servers": 1,
+    "built_in_mcp_tool_interfaces": 29,
+    "proc_tools": 11,
+    "retained_mvp_tools": 8,
+    "legacy_diagnostic_tools": 10,
+    "external_blender_mcp_tools_in_tested_environment": 13
+  },
+  "content": {
+    "file_count_excluding_manifest": 10349,
+    "total_bytes_excluding_manifest": 237008416,
+    "tree_sha256_excluding_manifest": "9de3a1118cb3c6e54d987c32b962cf34b89d84041178060911e3959453299339",
+    "components": [
+      {
+        "path": "DSH",
+        "file_count": 5035,
+        "total_bytes": 101090946
+      },
+      {
+        "path": "Codex",
+        "file_count": 5034,
+        "total_bytes": 100710574
+      },
+      {
+        "path": "Shared",
+        "file_count": 272,
+        "total_bytes": 2352110
+      }
+    ]
+  },
+  "includes_generated_models": false,
+  "includes_user_runtime_state": false,
+  "includes_api_keys": false,
+  "workflow": {
+    "default_reference_mode": "reference_guided",
+    "other_modes": [
+      "reference_locked",
+      "expressive_scene"
+    ],
+    "physical_assembly": "task-scoped, optional",
+    "min_rework_rounds": 3,
+    "max_rework_rounds": 5,
+    "early_acceptance_allowed": false,
+    "requires_changed_model_artifact_hash": true,
+    "tracks_unresolved_findings": true,
+    "final_manifest": "AI3D_STUDIO_V1_DELIVERY.json generated per user run outside this repository"
+  },
+  "notes": [
+    "No personal workspace paths, usernames, run outputs or credentials are included.",
+    "The full archive of upstream specialist directories is attribution-bearing source material; only the 19 curated cards are automatically retrievable.",
+    "Blender and an external Blender MCP bridge are prerequisites and are not bundled."
+  ],
+  "showcase": {
+    "path": "assets/showcase",
+    "gif": {
+      "file": "ai3d-studio-showcase-preview.gif",
+      "width": 600,
+      "fps": 6
+    },
+    "video": {
+      "file": "ai3d-studio-showcase-1080p.mp4",
+      "codec": "H.264 High yuv420p",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "duration_seconds": 30.53,
+      "audio": "removed for public muted showcase",
+      "faststart": true
+    },
+    "poster": "ai3d-studio-showcase-poster.jpg",
+    "source": "user-provided showcase video; original raw file and audio are not included",
+    "scope": "sample of procedural modeling from gray blockout through geometry detail to final materials; not a guarantee of every result's quality"
+  }
+}

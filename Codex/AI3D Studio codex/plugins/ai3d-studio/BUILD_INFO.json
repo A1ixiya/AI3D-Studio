@@ -1,0 +1,57 @@
+{
+  "schema_version": "ai3d.codex_plugin.build_info.v1",
+  "display_name": "AI3D Studio",
+  "plugin_slug": "ai3d-studio",
+  "marketplace": "ai3d-studio-codex",
+  "adapter": "codex-native",
+  "version": "1.1.3",
+  "built_utc": "2026-12-20T05:34:56.884022+00:00",
+  "runtime_versions": {
+    "mcp_server": "1.0.0",
+    "procedural": "1.1.1",
+    "mvp": "0.3.1a1",
+    "core": "0.1.0a2"
+  },
+  "visual_review_policy": {
+    "min_rework_rounds_before_delivery": 3,
+    "max_rework_rounds": 5,
+    "early_acceptance_allowed": false
+  },
+  "mcp_server_name": "ai3d_mvp",
+  "mcp_tools_expected": 18,
+  "skill_manifests": [
+    "mvp.assembly",
+    "mvp.blade_master",
+    "mvp.drone_antennae",
+    "mvp.drone_assembly",
+    "mvp.drone_cargo",
+    "mvp.drone_emitters",
+    "mvp.drone_frame",
+    "mvp.drone_hatch",
+    "mvp.drone_sensors",
+    "mvp.housing_core",
+    "mvp.piping",
+    "mvp.rotor_hub_spinner",
+    "mvp.support_skid",
+    "mvp.visual_review"
+  ],
+  "python_bundled": true,
+  "blender_bundled": false,
+  "dsh_shell_files_copied": false,
+  "runtime_source": "<AI3D_TOOLKIT>\\AI3D Studio\\runtime",
+  "launcher": "runtime/launch_ai3d_mcp.cmd -> bundled Python --profile codex",
+  "profile_state_default": "%CODEX_HOME%/ai3d-studio/runtime",
+  "profile_outputs_default": "%CODEX_HOME%/ai3d-studio/outputs",
+  "telemetry": false,
+  "release": "V1",
+  "tools_total": 29,
+  "skill_master": "ai3d-studio",
+  "skill_cards_available": 19,
+  "vendored_skill_sources": [
+    "RobLe3/cc-blender-skill v1.4.0",
+    "XliuXjianX/blender-production-skills"
+  ],
+  "blender_bridge": "external Codex-accessible Windows Blender MCP is required; not bundled or auto-started by AI3D MCP",
+  "integration_smoke_scope": "Live three-round smoke was performed through DSH + Blender MCP on shared runtime; Codex package synced but not reinstalled/live-tested in this step.",
+  "package_revision_note": "1.1.3 = user-facing concise positioning: decompose reference, intelligently invoke skills, build part by part. Runtime unchanged at procedural 1.1.1."
+}

@@ -1,0 +1,10 @@
+{
+  "skill_id":"mvp.drone_sensors","name":"Terran Drone Twin Triple-Lens Sensor Pods","version":"1.0.0","category":"modeling","domain":["hard_surface","sci_fi_drone","sensors"],
+  "capabilities":["drone.sensors.twin_ivory_housings","drone.sensors.six_amber_round_lenses","drone.sensors.status_strips","drone.sensors.ribbed_cable_loops"],
+  "input_schema":"ai3d.modular.skill/1.0 + params{recipe:terran_twin_triple_amber_sensor_pods_v1,material_preset}",
+  "output_schema":"ai3d.modular.skill/1.0 module-artifact-v1 CANDIDATE + module.blend + lens evidence",
+  "dependencies":["ai3d_blender==0.2.0 read-only worker backend","Blender bpy/bmesh/mathutils"],
+  "worker_entry":"workers/worker_drone_sensors.py","qa_entry":"workers/worker_qa.py","maturity":"EXPERIMENTAL","dispatch_enabled":true,
+  "known_limitations":["Sensor optics/emissive colors are appearance cues only; no sensing or power simulation","Gimbal motion hypothesis unconfirmed and unrigged","Cable paths hidden/approximated; no scan-level detail"],
+  "visual_status":"NOT_REVIEWED"
+}

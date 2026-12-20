@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI3D Studio V1",
+    "description": "Decompose the reference image, intelligently invoke skills, and complete the model part by part.",
+    "detail": "docs/DETAIL.md"
+  }
+}

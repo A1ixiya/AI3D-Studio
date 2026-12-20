@@ -1,0 +1,25 @@
+# Runtime and development caches
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Local credentials and configuration
+.env
+.env.*
+/auth.json
+/hosts.yml
+
+# User outputs, captures and local state must never enter the repository
+/outputs/
+/artifacts/
+/procedural/
+/deliverables/
+/renders/
+*.blend1
+*.blend2

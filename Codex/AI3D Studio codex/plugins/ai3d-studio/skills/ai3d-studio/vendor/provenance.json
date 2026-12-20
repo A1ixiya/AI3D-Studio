@@ -1,0 +1,29 @@
+{
+  "schema": "ai3d.vendor_provenance.v1",
+  "imported_utc": "2026-12-20T05:27:28.238746+00:00",
+  "purpose": "pinned local copies of external Agent Skills for AI3D Studio skill retrieval; upstream top-level orchestrators are indexed as never_auto_load",
+  "components": [
+    {
+      "id": "cc-blender-skill",
+      "repository": "https://github.com/RobLe3/cc-blender-skill",
+      "archive_url": "https://codeload.github.com/RobLe3/cc-blender-skill/zip/refs/heads/main",
+      "archive_sha256": "e3e1d938c658514ec7e93caa39732da839a18786e9a259e87a7353298abd6599",
+      "version": "1.4.0",
+      "license": "MIT",
+      "imported": "plugin/skills/**, LICENSE, plugin/manifest.json; upstream README retained as UPSTREAM_README.md",
+      "files": 132,
+      "local_root": "vendor/cc-blender-skill"
+    },
+    {
+      "id": "xliu-production-skills",
+      "repository": "https://github.com/XliuXjianX/blender-production-skills",
+      "archive_url": "https://codeload.github.com/XliuXjianX/blender-production-skills/zip/refs/heads/main",
+      "archive_sha256": "c9560c3d624a5f9f494b55d7e8761a4ef2a2d0876ea10ceb4cd27ea8d0c50291",
+      "license_declared_in_api": null,
+      "note": "Imported for evaluation/integration at user's direction; preserve author attribution. Upstream assets/demo images and unrelated non-Skill docs not imported.",
+      "imported": "all blender-*/SKILL.md directories including their references/scripts, README.md, suite_manifest.json",
+      "files": 116,
+      "local_root": "vendor/xliu-production-skills"
+    }
+  ]
+}

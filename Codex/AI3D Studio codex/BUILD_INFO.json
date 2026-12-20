@@ -1,0 +1,49 @@
+{
+  "schema_version": "ai3d.codex_marketplace_package.v1",
+  "product_folder": "AI3D Studio codex",
+  "display_name": "AI3D Studio",
+  "plugin_name": "ai3d-studio",
+  "marketplace": "ai3d-studio-codex",
+  "version": "1.1.3",
+  "built_utc": "2026-12-20T05:34:56.884022+00:00",
+  "install_commands": [
+    "codex plugin marketplace add \"<absolute path to AI3D Studio codex>\"",
+    "codex plugin add ai3d-studio@ai3d-studio-codex"
+  ],
+  "adapter": "codex-only",
+  "not_compatible_with": "DSH bundle installer / cordis.patch.yml",
+  "runtime_versions": {
+    "mcp_server": "1.0.0",
+    "procedural": "1.0.0",
+    "mvp": "0.3.1a1",
+    "core": "0.1.0a2"
+  },
+  "file_count": 4490,
+  "unpacked_bytes": 95976979,
+  "python_probe": "PASS via Codex installed cache .mcp.json launcher: 18 tools, 14 Skills, 0 registry errors, profile=codex",
+  "finalized_utc": "2026-12-19T20:37:46.310096+00:00",
+  "actual_codex_install": {
+    "app": "OpenAI.Codex 26.1212.5555.0",
+    "cli": "codex-cli 0.178.0-alpha.5",
+    "plugin_id": "ai3d-studio@ai3d-studio-codex",
+    "version": "0.4.0-alpha.1",
+    "installed": true,
+    "enabled": true,
+    "cache_path": "<USER_HOME>\\.codex\\plugins\\cache\\ai3d-studio-codex\\ai3d-studio\\0.4.0-alpha.1"
+  },
+  "runtime_health": {
+    "ok": true,
+    "agent_profile": "codex",
+    "server": "0.1.0a4",
+    "mvp": "0.3.1a1",
+    "core": "0.1.0a2",
+    "registry_count": 14,
+    "registry_errors": []
+  },
+  "validation_boundary": "Native install and installed-cache MCP launch verified; full GPU workflow in a Codex chat session not yet exercised.",
+  "dsh_final_tree_unchanged": true,
+  "release": "V1",
+  "tools_total": 29,
+  "skill_master": "ai3d-studio",
+  "cards_available": 19
+}
